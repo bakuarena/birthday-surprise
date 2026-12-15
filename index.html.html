@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Birthday Magic</title>
+<style>
+:root{--pink:#f7a8bd;--rose:#df6f91;--ink:#442b3a;--cream:#fff8f5;--gold:#e9bd72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 10%,#ffe3eb,transparent 35%),linear-gradient(135deg,#fff8f5,#fce8ed);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+button,input,textarea{font:inherit}button{border:0;border-radius:999px;padding:13px 23px;background:var(--rose);color:white;cursor:pointer;box-shadow:0 8px 22px #d56d8b35}button.secondary{background:#fff;color:var(--rose);border:1px solid #f0bdca}button:hover{transform:translateY(-2px)}
+.wrap{max-width:950px;margin:auto;padding:28px 18px 60px}.panel{background:#ffffffc9;border:1px solid #fff;box-shadow:0 20px 60px #9e60701c;border-radius:28px;padding:clamp(22px,5vw,48px);backdrop-filter:blur(12px)}
+h1,h2{font-weight:400;text-align:center;margin:8px 0 14px}h1{font-size:clamp(2.4rem,7vw,5rem);color:#bd5578}h2{font-size:clamp(1.7rem,4vw,2.5rem)}p{text-align:center;line-height:1.7}.eyebrow{text-transform:uppercase;letter-spacing:4px;font:11px Arial;color:#b56b83;text-align:center}
+label{display:block;font:13px Arial;color:#805466;margin:13px 0 6px}input,textarea{width:100%;border:1px solid #efd2da;border-radius:13px;padding:13px;background:#fffaf9;color:var(--ink);outline:none}textarea{min-height:115px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}.step{display:none}.step.active{display:block}.dots{display:flex;justify-content:center;gap:8px;margin:0 0 25px}.dot{width:8px;height:8px;border-radius:50%;background:#efcbd5}.dot.on{background:var(--rose);width:24px}
+.preview{display:none}.preview.active{display:block}.hero{min-height:76vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.hero .big{font-size:clamp(3rem,9vw,7rem);line-height:1.05}.script{font-style:italic;color:#b65d7b}.cake{font-size:82px;filter:drop-shadow(0 12px 10px #a45c6730);animation:bob 2.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px)}}.heart{position:fixed;pointer-events:none;animation:float 7s linear infinite;opacity:.55}@keyframes float{from{transform:translateY(110vh) rotate(0);opacity:0}15%{opacity:.7}to{transform:translateY(-15vh) rotate(30deg);opacity:0}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:25px 0}.gallery img{width:100%;height:220px;object-fit:cover;border-radius:18px;box-shadow:0 8px 25px #7e3e531e}.reason{background:#fff4f6;border:1px solid #f6dce3;padding:16px;border-radius:16px;text-align:center}.letter{white-space:pre-wrap;text-align:left;background:#fffaf4;border:1px solid #f0dfca;border-radius:20px;padding:25px;line-height:1.9;font-size:1.08rem}.small{font:12px Arial;color:#a17c89;text-align:center}.hide{display:none!important}
+@media(max-width:560px){.wrap{padding:14px 10px 35px}.panel{border-radius:22px}.hero{min-height:70vh}}
+</style></head>
+<body>
+<div class="wrap">
+<section id="builder" class="panel">
+<div class="eyebrow">A little surprise, made with love</div><h2>Let's make their birthday magical ✨</h2><p>Fill in a few details, add your favourite memories, and create a birthday page they'll remember.</p>
+<div class="dots" id="dots"><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+<div class="step active">
+<h2>Who's the birthday star? 🎀</h2><div class="grid"><div><label>Their name</label><input id="name" value="Baby" placeholder="Their name"></div><div><label>Your name</label><input id="from" value="Raghav" placeholder="Your name"></div><div><label>Turning age</label><input id="age" value="16" placeholder="Age"></div><div><label>Birthday date (optional)</label><input id="date" type="date"></div></div>
+</div>
+<div class="step"><h2>Pick the birthday vibe 🎂</h2><p>Choose the cake that feels most like them.</p><div class="grid"><label class="reason"><input type="radio" name="cake" value="🍫" checked style="width:auto"> 🍫 Chocolate dream</label><label class="reason"><input type="radio" name="cake" value="🍓" style="width:auto"> 🍓 Strawberry blush</label><label class="reason"><input type="radio" name="cake" value="🍦" style="width:auto"> 🍦 Vanilla sweetness</label></div></div>
+<div class="step"><h2>Little reasons, big love 💗</h2><p>Add up to five reasons why they're special.</p><div class="grid" id="reasons"></div></div>
+<div class="step"><h2>Your favourite memories 📸</h2><p>Choose up to five photos from your device. They'll appear in the memory gallery.</p><label>Upload photos</label><input id="photos" type="file" accept="image/*" multiple><p class="small" id="photoCount">No photos selected yet.</p></div>
+<div class="step"><h2>Write them a little letter 💌</h2><label>Your birthday message</label><textarea id="message" maxlength="1200">I keep thinking about how lucky I got with you. You have seen me at my worst and stayed anyway, and I do not say thank you nearly enough for that. 🥺
+This year, I hope life is gentle with you.
+Every year I try to find the perfect words and every year I fall short, so here is the honest version. You make my most ordinary days feel worth remembering. Happy birthday, my favourite person…</textarea></div>
+<div class="actions"><button class="secondary" id="back" onclick="move(-1)" style="display:none">← Back</button><button id="next" onclick="move(1)">Continue →</button></div>
+</section>
+<section id="preview" class="preview">
+<div class="panel hero"><div class="eyebrow">A little something, just for you</div><div class="cake" id="cakeEmoji">🍫</div><div class="big">Happy Birthday,<br><span class="script" id="heroName">Baby</span> ✨</div><p id="heroAge">Sixteen looks beautiful on you.</p><p class="script">A whole page, made with love.</p><button onclick="showPart('reasonsPage')">Unwrap your surprise 🎁</button></div>
+<div class="panel" id="reasonsPage" style="margin-top:20px"><div class="eyebrow">A few little things</div><h2>Reasons you're special 💗</h2><div class="grid" id="reasonOutput"></div><div class="actions"><button onclick="showPart('memoryPage')">Next: memories →</button></div></div>
+<div class="panel hide" id="memoryPage" style="margin-top:20px"><div class="eyebrow">Our little timeline</div><h2>Moments worth keeping 📸</h2><div class="gallery" id="gallery"></div><p id="noPhotos" class="small">The best memories are the ones we keep close.</p><div class="actions"><button onclick="showPart('letterPage')">One last thing 💌</button></div></div>
+<div class="panel hide" id="letterPage" style="margin-top:20px"><div class="eyebrow">From <span id="sender"></span>, with love</div><h2>A letter for you</h2><div class="letter" id="letterOutput"></div><p class="script" style="text-align:center">Have the happiest birthday. ❤️</p><div class="actions"><button class="secondary" onclick="location.reload()">Make another surprise</button></div></div>
+</section>
+<p class="small">Made with love · A birthday surprise</p>
+</div>
+<script>
+const defaults=["Your laugh is my favourite sound","You make ordinary days feel special","My worst days get shorter when you call","You believed in me when I didn't","You make life feel a little brighter"];
+let step=0,photoData=[];
+const steps=[...document.querySelectorAll('.step')],dots=[...document.querySelectorAll('.dot')];
+const reasonBox=document.getElementById('reasons');
+defaults.forEach((v,i)=>{reasonBox.insertAdjacentHTML('beforeend',`<div><label>Reason ${i+1}</label><input class="reasonInput" value="${v.replace(/"/g,'&quot;')}"></div>`)});
+function move(n){if(n===1&&step===4){build();return}step=Math.max(0,Math.min(4,step+n));steps.forEach((s,i)=>s.classList.toggle('active',i===step));dots.forEach((d,i)=>d.classList.toggle('on',i===step));document.getElementById('back').style.display=step?'inline-block':'none';document.getElementById('next').textContent=step===4?'Create the magic ✨':'Continue →'}
+document.getElementById('photos').addEventListener('change',async e=>{const files=[...e.target.files].slice(0,5);photoData=await Promise.all(files.map(f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})));document.getElementById('photoCount').textContent=`${photoData.length} photo(s) ready.`});
+function build(){const name=document.getElementById('name').value.trim()||'You',from=document.getElementById('from').value.trim()||'Someone who loves you',age=document.getElementById('age').value.trim(),cake=document.querySelector('input[name=cake]:checked').value;document.getElementById('heroName').textContent=name;document.getElementById('sender').textContent=from;document.getElementById('cakeEmoji').textContent=cake;document.getElementById('heroAge').textContent=age?`Here's to an amazing ${age}${age==='1'?'st':age==='2'?'nd':age==='3'?'rd':'th'} year.`:'Here's to a year full of beautiful things.';document.getElementById('letterOutput').textContent=document.getElementById('message').value;const reasons=[...document.querySelectorAll('.reasonInput')].map(x=>x.value.trim()).filter(Boolean);document.getElementById('reasonOutput').innerHTML=reasons.map(x=>`<div class="reason">♡ ${escapeHtml(x)}</div>`).join('');document.getElementById('gallery').innerHTML=photoData.map(src=>`<img src="${src}" alt="Birthday memory">`).join('');document.getElementById('noPhotos').classList.toggle('hide',photoData.length>0);document.getElementById('builder').classList.add('hide');document.getElementById('preview').classList.add('active');window.scrollTo(0,0);hearts()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPart(id){['reasonsPage','memoryPage','letterPage'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!==id));document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function hearts(){for(let i=0;i<18;i++){let h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','✦'][i%3];h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*6+'s';h.style.fontSize=(14+Math.random()*20)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),8000)}}
+</script></body></html>
